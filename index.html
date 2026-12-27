@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Project-Taja — Modular Samsung One UI design system, interactive component playground, and One Focus mini-app."
+    />
+    <meta name="theme-color" content="#F6F6F8" />
+    <title>Project-Taja — One UI Design System &amp; One Focus</title>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('project-taja.theme');
+          var accent = localStorage.getItem('project-taja.accent');
+          var resolvedMode =
+            mode === 'dark' || mode === 'light'
+              ? mode
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', resolvedMode);
+          if (accent === 'blue' || accent === 'mint' || accent === 'lavender' || accent === 'coral') {
+            document.documentElement.setAttribute('data-accent', accent);
+          }
+        } catch (_) {
+          // Ignore storage access errors in restricted environments.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

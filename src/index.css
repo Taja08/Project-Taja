@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "./tokens/tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--one-bg-canvas);
+    color: var(--one-text-primary);
+    font-family: var(--one-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color var(--one-duration-normal) var(--one-ease-spring),
+      color var(--one-duration-normal) var(--one-ease-spring);
+  }
+
+  ::selection {
+    background-color: var(--one-accent-soft);
+    color: var(--one-accent-text);
+  }
+}
+
+/* Automatic inset divider suppression on final grouped row */
+[data-one-grouped-list] > [data-one-grouped-row]:last-child [data-one-row-divider] {
+  display: none;
+}
+
+/* Smooth One UI Sheet / Dialog keyframes */
+@keyframes one-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes one-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes one-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.one-animate-scrim {
+  animation: one-fade-in var(--one-duration-normal) var(--one-ease-spring) both;
+}
+
+.one-animate-sheet {
+  animation: one-sheet-up var(--one-duration-slow) var(--one-ease-spring) both;
+}
+
+@media (min-width: 768px) {
+  .one-animate-sheet {
+    animation: one-modal-pop var(--one-duration-normal) var(--one-ease-spring) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
